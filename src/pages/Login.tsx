@@ -45,7 +45,7 @@ const Login: React.FC = () => {
         setError(signInError.message);
       }
     } else {
-      navigate('/');
+      navigate('/home');
     }
   };
 
@@ -289,7 +289,7 @@ const Login: React.FC = () => {
         {/* Skip */}
         <motion.button
           className="auth-skip"
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/home')}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6, duration: 0.3 }}

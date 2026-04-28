@@ -18,7 +18,7 @@ const OrderSuccess: React.FC = () => {
       <div className="empty-state">
         <span className="empty-icon">—</span>
         <p>Order not found</p>
-        <button className="btn-primary" onClick={() => navigate('/')}>
+        <button className="btn-primary" onClick={() => navigate('/home')}>
           {t('home')}
         </button>
       </div>
@@ -103,7 +103,7 @@ const OrderSuccess: React.FC = () => {
         <button className="btn-primary btn-large" onClick={() => navigate(`/invoice/${order.id}`)}>
           {t('viewInvoice')}
         </button>
-        <button className="btn-success btn-large" onClick={() => navigate('/')}>
+        <button className="btn-success btn-large" onClick={() => navigate('/home')}>
           {t('continueShopping')}
         </button>
       </div>

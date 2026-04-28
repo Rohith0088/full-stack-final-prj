@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { CartProvider } from './context/CartContext';
 import { BlendyProvider } from './context/BlendyContext';
@@ -21,6 +21,7 @@ import Login from './pages/Login';
 import SignUp from './pages/SignUp';
 import FarmerDashboard from './pages/FarmerDashboard';
 import Notifications from './pages/Notifications';
+import Landing from './pages/Landing';
 import './App.css';
 
 /* ---------- Protected Route wrapper ---------- */
@@ -37,18 +38,22 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 };
 
 const App: React.FC = () => {
+  const location = useLocation();
+  const isLandingPage = location.pathname === '/';
+
   return (
     <AuthProvider>
       <LanguageProvider>
         <ProductProvider>
         <CartProvider>
           <BlendyProvider>
-          <div className="app-container">
-            <Header />
+          <div className={`app-container${isLandingPage ? ' landing-mode' : ''}`}>
+            {!isLandingPage && <Header />}
             <main className="app-main">
               <Routes>
                 {/* Public routes */}
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<Landing />} />
+                <Route path="/home" element={<Home />} />
                 <Route path="/product/:id" element={<ProductDetail />} />
                 <Route path="/farmer/:id" element={<FarmerProfile />} />
                 <Route path="/login" element={<Login />} />
@@ -64,9 +69,10 @@ const App: React.FC = () => {
                 <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                 <Route path="/farmer-dashboard" element={<ProtectedRoute><FarmerDashboard /></ProtectedRoute>} />
                 <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>
-            <BottomNav />
+            {!isLandingPage && <BottomNav />}
           </div>
           </BlendyProvider>
         </CartProvider>

@@ -15,7 +15,7 @@ const Favorites: React.FC = () => {
         <span className="empty-icon">♥</span>
         <h2>No favorite farmers yet</h2>
         <p>Save farmers you trust to buy from them again!</p>
-        <button className="btn-primary btn-large" onClick={() => navigate('/')}>
+        <button className="btn-primary btn-large" onClick={() => navigate('/home')}>
           {t('startShopping')}
         </button>
       </div>

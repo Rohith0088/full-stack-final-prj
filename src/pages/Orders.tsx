@@ -15,7 +15,7 @@ const Orders: React.FC = () => {
         <span className="empty-icon">—</span>
         <h2>No orders yet</h2>
         <p>Start shopping to see your orders here</p>
-        <button className="btn-primary btn-large" onClick={() => navigate('/')}>
+        <button className="btn-primary btn-large" onClick={() => navigate('/home')}>
           {t('startShopping')}
         </button>
       </div>
@@ -56,7 +56,7 @@ const Orders: React.FC = () => {
               <button className="btn-secondary-sm" onClick={() => navigate(`/order-success/${order.id}`)}>
                 QR {t('connectDirectly')}
               </button>
-              <button className="btn-primary-sm" onClick={() => navigate('/')}>
+              <button className="btn-primary-sm" onClick={() => navigate('/home')}>
                 {t('buyAgain')}
               </button>
             </div>

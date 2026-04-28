@@ -25,7 +25,7 @@ const BottomNav: React.FC = () => {
   const location = useLocation();
 
   const navItems: NavItem[] = [
-    { path: '/', icon: NavIcons.home, label: 'home' },
+    { path: '/home', icon: NavIcons.home, label: 'home' },
     { path: '/favorites', icon: NavIcons.heart, label: 'favorites' },
     { path: '/cart', icon: NavIcons.cart, label: 'cart', badge: getCartCount() },
     { path: '/orders', icon: NavIcons.orders, label: 'orders' },

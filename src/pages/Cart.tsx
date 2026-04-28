@@ -13,7 +13,7 @@ const Cart: React.FC = () => {
       <div className="empty-state">
         <span className="empty-icon">—</span>
         <h2>{t('emptyCart')}</h2>
-        <button className="btn-primary btn-large" onClick={() => navigate('/')}>
+        <button className="btn-primary btn-large" onClick={() => navigate('/home')}>
           {t('startShopping')}
         </button>
       </div>

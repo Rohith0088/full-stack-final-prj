@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  db:
+    image: mysql:8.0
+    container_name: agritech-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: Siddhu
+      MYSQL_DATABASE: agritech
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./backend-springboot/src/main/resources/schema-mysql.sql:/docker-entrypoint-initdb.d/schema-mysql.sql:ro
+      - mysql-data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8081:80"
+
+volumes:
+  mysql-data:

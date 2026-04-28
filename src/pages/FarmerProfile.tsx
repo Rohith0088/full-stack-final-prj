@@ -140,7 +140,7 @@ const FarmerProfile: React.FC = () => {
       </div>
 
       <div className="buy-again-section">
-        <button className="btn-buy-again" onClick={() => navigate('/')}>
+        <button className="btn-buy-again" onClick={() => navigate('/home')}>
           {t('buyAgain')}
         </button>
       </div>

@@ -20,7 +20,7 @@ const Invoice: React.FC = () => {
       <div className="empty-state">
         <span className="empty-icon">—</span>
         <p>Invoice not found</p>
-        <button className="btn-primary" onClick={() => navigate('/')}>
+        <button className="btn-primary" onClick={() => navigate('/home')}>
           {t('home')}
         </button>
       </div>
